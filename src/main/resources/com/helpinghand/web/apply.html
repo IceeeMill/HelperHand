@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Volunteer with Helping Hand</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center;
+    padding: 48px 20px; background: #FBFBFA; color: #2F3437;
+    font-family: "Avenir Next", Avenir, "Segoe UI", system-ui, sans-serif; line-height: 1.6;
+    background-image: radial-gradient(circle at 20% 0%, rgba(47,111,94,0.06), transparent 45%);
+  }
+  .card { width: 100%; max-width: 440px; background: #fff; border: 1px solid #EAEAEA; border-radius: 12px; padding: 40px; }
+  .mark { width: 40px; height: 40px; border-radius: 10px; background: #EDF3EC; display: grid; place-items: center; margin-bottom: 20px; }
+  .eyebrow { font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: #2F6F5E; font-weight: 600; margin: 0; }
+  h1 { font-size: 28px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.15; margin: 6px 0 8px; color: #111; }
+  .lead { color: #787774; margin: 0 0 28px; font-size: 15px; }
+  label { display: block; font-size: 13px; color: #5F5E5B; margin: 0 0 6px; }
+  input { width: 100%; font: inherit; font-size: 15px; padding: 10px 12px; border: 1px solid #E3E2DE; border-radius: 6px; background: #fff; color: #2F3437; margin-bottom: 18px; transition: border-color 150ms; }
+  input:focus { outline: none; border-color: #2F6F5E; box-shadow: 0 0 0 3px rgba(47,111,94,0.12); }
+  button { width: 100%; font: inherit; font-size: 15px; font-weight: 600; padding: 12px; border: 0; border-radius: 6px; background: #2F6F5E; color: #fff; cursor: pointer; margin-top: 6px; transition: background 150ms, transform 100ms; }
+  button:hover { background: #285F51; }
+  button:active { transform: scale(0.98); }
+  .error { background: #FDEBEC; color: #9F2F2D; border-radius: 6px; padding: 10px 12px; font-size: 14px; margin: 0 0 20px; }
+  .fine { font-size: 12px; color: #A3A29F; margin: 20px 0 0; text-align: center; }
+</style>
+</head><body>
+<main class="card">
+  <div class="mark"><svg width="20" height="20" viewBox="0 0 26 24"><path d="M 0 6 C 0 -2 10 -4 13 3 C 16 -4 26 -2 26 6 C 26 14 18 19 13 24 C 8 19 0 14 0 6 Z" fill="#2F6F5E"/></svg></div>
+  <p class="eyebrow">Helping Hand</p>
+  <h1>Volunteer with us</h1>
+  <p class="lead">Tell us a little about yourself and our team will reach out.</p>
+  {{error}}
+  <form method="post" action="/apply">
+    <label for="name">Full name</label>
+    <input id="name" name="name" autocomplete="name" required value="{{name}}">
+    <label for="dob">Date of birth</label>
+    <input id="dob" name="dob" type="date" max="{{today}}" required value="{{dob}}">
+    <label for="email">Email</label>
+    <input id="email" name="email" type="email" autocomplete="email" required value="{{email}}">
+    <label for="phone">Phone number</label>
+    <input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="(954) 555-0100" required value="{{phone}}">
+    <button type="submit">Submit application</button>
+  </form>
+</main>
+</body></html>
