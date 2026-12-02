@@ -1,0 +1,22 @@
+# Maven build output
+target/
+
+# VS Code / Java language server
+.vscode/
+.classpath
+.project
+.settings/
+.factorypath
+bin/
+
+# IntelliJ
+.idea/
+*.iml
+
+# Compiled / packaged files
+*.class
+*.jar
+*.log
+
+# macOS
+.DS_Store
